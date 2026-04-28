@@ -1,0 +1,40 @@
+app:
+  url: ${BACKEND_URL}
+  allowed-origins: ${FRONTEND_URL}
+  clerk-jwks-url: ${CLERK_JWKS_URL}
+  clerk-issuer: ${CLERK_ISSUER}
+  db-name: ${DB_NAME}
+  db-user: ${DB_USER}
+  db-pwd: ${DB_PWD}
+  db-host: ${DB_HOST}
+  db-url: ${DB_URL}
+  debug: true
+  profile: ${ACTIVE_PROFILE}
+
+spring:
+  profiles:
+    active: ${app.profile}
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: kpevents-service
+  datasource:
+    username: ${app.db-user}
+    password: ${app.db-pwd}
+    driver-class-name: org.postgresql.Driver
+    url: ${app.db-url}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: ${app.debug}
+    open-in-view: ${app.debug}
+  flyway:
+    baseline-on-migrate: true
+server:
+  servlet:
+    context-path: "/api/v1"
+springdoc:
+  api-docs:
+    enabled: ${app.debug}
+  swagger-ui:
+    enabled: ${app.debug}
